@@ -1,0 +1,1774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chinu & Joao — Life Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #F5EFE4;
+  --warm-white: #FAF7F2;
+  --off-white: #F0E9DC;
+  --gold: #C9A84C;
+  --gold-light: rgba(201,168,76,0.15);
+  --gold-border: rgba(201,168,76,0.3);
+  --deep: #1A1410;
+  --brown: #3D2B1F;
+  --terracotta: #C4663A;
+  --terra-light: rgba(196,102,58,0.1);
+  --sage: #6B9468;
+  --sage-light: rgba(107,148,104,0.12);
+  --slate: #4A6580;
+  --slate-light: rgba(74,101,128,0.1);
+  --muted: #7A6A5A;
+  --lighter: #9A8A7A;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--deep);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ─── HERO ─── */
+.hero {
+  text-align: center;
+  padding: 80px 40px 56px;
+}
+.hero-eyebrow {
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--gold);
+  margin-bottom: 20px;
+  opacity: 0;
+  animation: riseIn 0.9s ease forwards 0.1s;
+}
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(52px, 9vw, 104px);
+  font-weight: 900;
+  line-height: 0.92;
+  color: var(--deep);
+  opacity: 0;
+  animation: riseIn 0.9s ease forwards 0.3s;
+}
+.hero h1 em { font-style: italic; color: var(--terracotta); }
+.hero-sub {
+  font-size: 14px;
+  color: var(--muted);
+  letter-spacing: 0.4px;
+  margin-top: 22px;
+  opacity: 0;
+  animation: riseIn 0.9s ease forwards 0.5s;
+}
+.hero-line {
+  width: 1px; height: 56px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  margin: 36px auto 0;
+  opacity: 0;
+  animation: riseIn 0.9s ease forwards 0.7s;
+}
+
+/* ─── STATS STRIP ─── */
+.stats {
+  max-width: 960px;
+  margin: 0 auto 64px;
+  padding: 0 32px;
+  opacity: 0;
+  animation: riseIn 1s ease forwards 0.9s;
+}
+.stats-inner {
+  background: var(--deep);
+  border-radius: 6px;
+  padding: 44px 52px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  position: relative;
+  overflow: hidden;
+}
+.stats-inner::before {
+  content: '';
+  position: absolute;
+  top: -80px; right: -80px;
+  width: 260px; height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,168,76,0.1) 0%, transparent 65%);
+}
+.stat {
+  padding: 0 28px;
+  border-right: 1px solid rgba(201,168,76,0.15);
+}
+.stat:first-child { padding-left: 0; }
+.stat:last-child { border-right: none; }
+.stat-label {
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(245,239,228,0.4);
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+.stat-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.stat-desc {
+  font-size: 12px;
+  color: rgba(245,239,228,0.5);
+  line-height: 1.5;
+}
+
+/* ─── PHASE WRAPPER ─── */
+.phases {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 32px 80px;
+}
+
+.phase-block {
+  margin-bottom: 48px;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.phase-block.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Phase header bar */
+.phase-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 28px;
+  border-radius: 6px 6px 0 0;
+  position: relative;
+}
+.phase-header.gold { background: linear-gradient(135deg, #2A2218 0%, #1E1A12 100%); border-bottom: 2px solid var(--gold); }
+.phase-header.terra { background: linear-gradient(135deg, #2A1810 0%, #1E1208 100%); border-bottom: 2px solid var(--terracotta); }
+.phase-header.sage  { background: linear-gradient(135deg, #121E12 0%, #0E1A0E 100%); border-bottom: 2px solid var(--sage); }
+.phase-header.slate { background: linear-gradient(135deg, #111820 0%, #0C1218 100%); border-bottom: 2px solid var(--slate); }
+
+.phase-badge {
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+.phase-badge.gold { background: rgba(201,168,76,0.15); color: var(--gold); border: 1px solid rgba(201,168,76,0.3); }
+.phase-badge.terra { background: rgba(196,102,58,0.15); color: var(--terracotta); border: 1px solid rgba(196,102,58,0.3); }
+.phase-badge.sage  { background: rgba(107,148,104,0.15); color: var(--sage); border: 1px solid rgba(107,148,104,0.3); }
+.phase-badge.slate { background: rgba(74,101,128,0.15); color: var(--slate); border: 1px solid rgba(74,101,128,0.3); }
+
+.phase-header-text { flex: 1; }
+.phase-header-text h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #F5EFE4;
+  line-height: 1.2;
+}
+.phase-header-text .phase-timing {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(245,239,228,0.45);
+  margin-top: 3px;
+  font-weight: 500;
+}
+.phase-goal-text {
+  font-size: 12px;
+  font-style: italic;
+  color: rgba(245,239,228,0.6);
+  padding: 5px 14px;
+  border-left: 2px solid rgba(245,239,228,0.2);
+  line-height: 1.5;
+  max-width: 260px;
+  text-align: right;
+}
+
+/* Phase body */
+.phase-body {
+  background: var(--warm-white);
+  border: 1px solid rgba(0,0,0,0.07);
+  border-top: none;
+  border-radius: 0 0 6px 6px;
+}
+
+/* ─── STEP INSIDE PHASE ─── */
+.step {
+  border-bottom: 1px solid var(--off-white);
+  padding: 0;
+}
+.step:last-child { border-bottom: none; }
+
+.step-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 28px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.2s;
+}
+.step-header:hover { background: rgba(201,168,76,0.03); }
+
+.step-num {
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 600;
+  color: var(--lighter);
+  flex-shrink: 0;
+  width: 28px;
+}
+.step-title-row { flex: 1; }
+.step-title-row h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--deep);
+}
+.step-title-row .step-subtitle {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 1px;
+}
+
+.step-meta {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-shrink: 0;
+}
+.step-deadline {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 2px;
+  background: var(--gold-light);
+  color: var(--gold);
+  border: 1px solid var(--gold-border);
+}
+.step-deadline.terra { background: var(--terra-light); color: var(--terracotta); border-color: rgba(196,102,58,0.25); }
+.step-deadline.sage { background: var(--sage-light); color: var(--sage); border-color: rgba(107,148,104,0.25); }
+.step-deadline.slate { background: var(--slate-light); color: var(--slate); border-color: rgba(74,101,128,0.25); }
+
+.step-chevron {
+  width: 20px; height: 20px;
+  color: var(--lighter);
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+}
+.step.open .step-chevron { transform: rotate(180deg); }
+
+/* Step content (collapsible) */
+.step-content {
+  display: none;
+  padding: 0 28px 24px 70px;
+}
+.step.open .step-content { display: block; }
+
+/* Action table */
+.action-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 16px;
+}
+.action-table thead tr {
+  background: var(--off-white);
+}
+.action-table th {
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 9px 14px;
+  text-align: left;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+.action-table th:first-child { border-radius: 4px 0 0 0; }
+.action-table th:last-child { border-radius: 0 4px 0 0; }
+.action-table td {
+  padding: 11px 14px;
+  font-size: 13px;
+  color: var(--brown);
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+  vertical-align: top;
+  line-height: 1.5;
+}
+.action-table tr:last-child td { border-bottom: none; }
+.action-table tr:hover td { background: rgba(201,168,76,0.03); }
+
+.col-what { width: 28%; font-weight: 500; color: var(--deep); }
+.col-how  { width: 30%; }
+.col-where { width: 26%; }
+.col-by   { width: 16%; }
+
+.by-tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  padding: 2px 8px;
+  border-radius: 2px;
+  background: var(--gold-light);
+  color: var(--gold);
+  border: 1px solid var(--gold-border);
+  white-space: nowrap;
+}
+.by-tag.terra { background: var(--terra-light); color: var(--terracotta); border-color: rgba(196,102,58,0.25); }
+.by-tag.sage { background: var(--sage-light); color: var(--sage); border-color: rgba(107,148,104,0.25); }
+.by-tag.slate { background: var(--slate-light); color: var(--slate); border-color: rgba(74,101,128,0.25); }
+
+/* Who tags in table */
+.who {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  padding: 2px 7px;
+  border-radius: 2px;
+  margin-right: 4px;
+  margin-bottom: 2px;
+}
+.who.joao { background: rgba(74,101,128,0.12); color: var(--slate); border: 1px solid rgba(74,101,128,0.2); }
+.who.chinu { background: rgba(196,102,58,0.1); color: var(--terracotta); border: 1px solid rgba(196,102,58,0.2); }
+.who.both { background: rgba(107,148,104,0.12); color: var(--sage); border: 1px solid rgba(107,148,104,0.2); }
+
+/* Outcome box */
+.outcome-box {
+  background: var(--off-white);
+  border-left: 3px solid var(--gold);
+  border-radius: 0 4px 4px 0;
+  padding: 12px 16px;
+  margin-top: 4px;
+}
+.outcome-box.terra { border-left-color: var(--terracotta); }
+.outcome-box.sage { border-left-color: var(--sage); }
+.outcome-box.slate { border-left-color: var(--slate); }
+.outcome-label {
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--gold);
+  margin-bottom: 5px;
+}
+.outcome-box.terra .outcome-label { color: var(--terracotta); }
+.outcome-box.sage .outcome-label { color: var(--sage); }
+.outcome-box.slate .outcome-label { color: var(--slate); }
+.outcome-text {
+  font-size: 13px;
+  color: var(--brown);
+  line-height: 1.6;
+}
+
+/* ─── CRITICAL RULES ─── */
+.rules-section {
+  max-width: 960px;
+  margin: 0 auto 32px;
+  padding: 0 32px;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.rules-section.visible { opacity: 1; transform: translateY(0); }
+
+.rules-inner {
+  border: 1px solid rgba(196,102,58,0.3);
+  border-top: 3px solid var(--terracotta);
+  border-radius: 6px;
+  background: var(--warm-white);
+  padding: 36px 40px;
+}
+.rules-label {
+  font-size: 9px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--terracotta);
+  margin-bottom: 24px;
+}
+.rules-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+.rules-col h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+.rule-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--off-white);
+  font-size: 13px;
+  color: var(--brown);
+  line-height: 1.5;
+}
+.rule-row:last-child { border-bottom: none; }
+.rule-icon { font-size: 13px; flex-shrink: 0; margin-top: 1px; }
+
+/* ─── YEAR OVERVIEW ─── */
+.year-overview {
+  max-width: 960px;
+  margin: 0 auto 80px;
+  padding: 0 32px;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.year-overview.visible { opacity: 1; transform: translateY(0); }
+.year-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border: 1px solid var(--gold-border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.year-col {
+  padding: 28px 24px;
+  border-right: 1px solid var(--gold-border);
+  background: var(--warm-white);
+  transition: background 0.2s;
+}
+.year-col:last-child { border-right: none; }
+.year-col:hover { background: var(--off-white); }
+.year-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+.year-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--deep);
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+.year-items { list-style: none; }
+.year-items li {
+  font-size: 12px;
+  color: var(--muted);
+  padding: 4px 0;
+  border-bottom: 1px solid var(--off-white);
+  line-height: 1.5;
+}
+.year-items li:last-child { border-bottom: none; }
+.year-items li::before { content: '→  '; color: var(--gold); font-size: 10px; }
+
+/* ─── FOOTER ─── */
+footer {
+  text-align: center;
+  padding: 40px;
+  font-size: 12px;
+  color: var(--lighter);
+  letter-spacing: 0.5px;
+  border-top: 1px solid var(--gold-border);
+}
+footer em {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: var(--gold);
+}
+
+/* ─── ANIMATIONS ─── */
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 720px) {
+  .stats-inner { grid-template-columns: 1fr 1fr; }
+  .stat { border-right: none; border-bottom: 1px solid rgba(201,168,76,0.15); padding: 16px 0; }
+  .stat:nth-child(even) { padding-left: 20px; }
+  .stats-inner { padding: 28px 24px; }
+  .phase-goal-text { display: none; }
+  .action-table .col-where { display: none; }
+  .step-content { padding: 0 16px 20px 16px; }
+  .step-header { padding: 14px 16px; }
+  .phase-header { padding: 14px 16px; }
+  .rules-grid { grid-template-columns: 1fr; }
+  .year-grid { grid-template-columns: 1fr 1fr; }
+  .year-col:nth-child(2) { border-right: none; }
+  .phases { padding: 0 16px 60px; }
+  .stats { padding: 0 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ─── HERO ─── -->
+<div class="hero">
+  <div class="hero-eyebrow">A Complete Life Plan</div>
+  <h1>Chinu <em>&</em> Joao</h1>
+  <p class="hero-sub">London → Croatia — 6 Phases, 4 Years, One Home</p>
+  <div class="hero-line"></div>
+</div>
+
+<!-- ─── STATS ─── -->
+<div class="stats">
+  <div class="stats-inner">
+    <div class="stat">
+      <div class="stat-label">Duration</div>
+      <div class="stat-value">4 yrs</div>
+      <div class="stat-desc">From remote job search to mortgage approval</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Phases</div>
+      <div class="stat-value">6</div>
+      <div class="stat-desc">Each phase gates the next — order matters</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Savings Window</div>
+      <div class="stat-value">~46k</div>
+      <div class="stat-desc">EUR over 18 months on digital nomad visa</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">End Goal</div>
+      <div class="stat-value">Own</div>
+      <div class="stat-desc">250–300k EUR property in Croatia</div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── PHASES ─── -->
+<div class="phases">
+
+  <!-- ════════ PHASE 1 ════════ -->
+  <div class="phase-block">
+    <div class="phase-header gold">
+      <div class="phase-badge gold">Phase 01</div>
+      <div class="phase-header-text">
+        <h2>London Foundation</h2>
+        <div class="phase-timing">Months 0 – 3 &nbsp;·&nbsp; Before any move happens</div>
+      </div>
+      <div class="phase-goal-text">"Lock remote income before stepping foot in Croatia."</div>
+    </div>
+    <div class="phase-body">
+
+      <!-- Step 1.1 -->
+      <div class="step open">
+        <div class="step-header" onclick="toggleStep(this)">
+          <span class="step-num">01.1</span>
+          <div class="step-title-row">
+            <h3>Decide Career Lanes</h3>
+            <div class="step-subtitle">Each person picks one clear path — no pivoting mid-search</div>
+          </div>
+          <div class="step-meta">
+            <span class="step-deadline">Week 1</span>
+            <svg class="step-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <div class="step-content">
+          <table class="action-table">
+            <thead><tr><th>What</th><th>How to Decide</th><th>Resource</th><th>By</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="col-what"><span class="who joao">Joao</span> Choose SDR / BizDev path</td>
+                <td>Best fit: research-oriented, proactive, conversational, resilient. Natural pipeline thinker.</td>
+                <td>HubSpot free SDR career guide · LinkedIn job descriptions</td>
+                <td><span class="by-tag">Day 3</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who chinu">Chinu</span> Choose AE or Growth Marketing</td>
+                <td>If she prefers structured calls + revenue ownership → <strong>Account Executive</strong>. If she prefers analytics + campaign systems → <strong>Growth Marketing</strong>.</td>
+                <td>Read 3 job descriptions for each. Note which excites more.</td>
+                <td><span class="by-tag">Day 3</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Agree on no unstable freelance</td>
+                <td>Neither enters full freelance immediately. One stable contract each before move.</td>
+                <td>Internal agreement — document it</td>
+                <td><span class="by-tag">Day 1</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="outcome-box">
+            <div class="outcome-label">Outcome</div>
+            <div class="outcome-text">Two clear career paths decided. No ambiguity. Applications begin from a position of focus, not confusion.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 1.2 -->
+      <div class="step">
+        <div class="step-header" onclick="toggleStep(this)">
+          <span class="step-num">01.2</span>
+          <div class="step-title-row">
+            <h3>Upskill With Purpose</h3>
+            <div class="step-subtitle">Targeted certifications that make CVs interview-ready</div>
+          </div>
+          <div class="step-meta">
+            <span class="step-deadline">Weeks 1–4</span>
+            <svg class="step-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <div class="step-content">
+          <table class="action-table">
+            <thead><tr><th>What to Learn</th><th>How (Course/Method)</th><th>Where</th><th>By</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="col-what"><span class="who joao">Joao</span> Prospecting + CRM logic</td>
+                <td>HubSpot Sales Certification (free, ~4h). Learn: pipeline stages, MQL vs SQL, cold outreach sequences.</td>
+                <td>academy.hubspot.com</td>
+                <td><span class="by-tag">Week 2</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who joao">Joao</span> Salesforce basics</td>
+                <td>Salesforce Trailhead — Sales Cloud module. Focus on lead management and activity tracking.</td>
+                <td>trailhead.salesforce.com</td>
+                <td><span class="by-tag">Week 3</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who joao">Joao</span> Cold outreach mastery</td>
+                <td>LinkedIn Learning: Prospecting Foundations. Build 3 outreach templates as portfolio proof.</td>
+                <td>linkedin.com/learning</td>
+                <td><span class="by-tag">Week 4</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who chinu">Chinu</span> AE Path — Discovery + Close</td>
+                <td>HubSpot Sales Certification. Study: SPICED/MEDDIC frameworks, objection handling scripts, forecasting models.</td>
+                <td>academy.hubspot.com · gong.io/blog</td>
+                <td><span class="by-tag">Week 2</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who chinu">Chinu</span> AE Path — Close.com method</td>
+                <td>Close.com training library (free). Focus on demo-to-close ratio and deal velocity concepts.</td>
+                <td>close.com/resources</td>
+                <td><span class="by-tag">Week 3</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who chinu">Chinu</span> Growth Path — Google + Meta Ads</td>
+                <td>Google Skillshop (Search Ads cert) + Meta Blueprint (free). Learn ROAS, CAC, funnel metrics.</td>
+                <td>skillshop.google.com · facebook.com/blueprint</td>
+                <td><span class="by-tag">Week 4</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who chinu">Chinu</span> Growth Path — Analytics</td>
+                <td>Google Analytics 4 cert (free, ~3h). Must be able to explain conversion funnels clearly.</td>
+                <td>skillshop.google.com</td>
+                <td><span class="by-tag">Week 4</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="outcome-box">
+            <div class="outcome-label">Outcome</div>
+            <div class="outcome-text">Both have at least 2 certifications on their LinkedIn profiles. Can speak fluently about metrics, pipelines, and their process in interviews. CV updated and ready to send.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 1.3 -->
+      <div class="step">
+        <div class="step-header" onclick="toggleStep(this)">
+          <span class="step-num">01.3</span>
+          <div class="step-title-row">
+            <h3>Job Search System</h3>
+            <div class="step-subtitle">Structured outreach — 15 applications each per week, tracked</div>
+          </div>
+          <div class="step-meta">
+            <span class="step-deadline">Weeks 4–12</span>
+            <svg class="step-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <div class="step-content">
+          <table class="action-table">
+            <thead><tr><th>What</th><th>How</th><th>Where / Platform</th><th>By</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Set up application tracker</td>
+                <td>Google Sheet: columns for Company, Role, Date Applied, Status, Next Step, Notes. Review weekly every Sunday.</td>
+                <td>Google Sheets (free)</td>
+                <td><span class="by-tag">Week 4</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Apply 15 roles/week each</td>
+                <td>Prioritise: SaaS, HRTech, FinTech, CRM platforms, AI tools. Use "Remote Worldwide" filters. Expected funnel: 100 apps → 5 interviews → 1–2 offers.</td>
+                <td>Otta · Wellfound · LinkedIn Remote · RemoteOK · WeWorkRemotely</td>
+                <td><span class="by-tag">Weekly</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Target income clarity</td>
+                <td>Minimum acceptable: <strong>2,500 EUR net equivalent</strong>. Ideal: 3,000 EUR net. Do not accept below minimum — Zagreb math won't work. <strong>If offer comes in at €2,000–2,499</strong>: do NOT accept immediately — send to Bill for review first (see below).</td>
+                <td>Salary benchmarks: levels.fyi · glassdoor.com</td>
+                <td><span class="by-tag">Before applying</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> 🚦 Offer between €2,000–2,499? → Bill review gate</td>
+                <td>If an offer lands below €2,500: <strong>pause before accepting</strong>. Send to Bill (accountant/advisor): (1) full contract PDF, (2) last 6 months bank statements. Bill checks: Is base salary + commissions/bonuses realistic at €2,500+ within 3–6 months? Are there any clauses that block future rate increases? Does the company allow obrt B2B invoicing later? <strong>Only accept after Bill signs off</strong>. If Bill says no — counter-offer or walk away.</td>
+                <td>Bill (contact via WhatsApp/email). Documents: contract PDF + bank statements export.</td>
+                <td><span class="by-tag">Before signing</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Move gate check</td>
+                <td>Do NOT plan moving until: both have signed contracts OR minimum one strong salary + second at offer stage. If one person earns €2,000–2,499, they must have Bill's written sign-off before this gate clears.</td>
+                <td>Internal decision — document it</td>
+                <td><span class="by-tag">Month 3</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="outcome-box">
+            <div class="outcome-label">Outcome</div>
+            <div class="outcome-text">Both have signed remote contracts paying 2,500–3,000 EUR net equivalent (or Bill-approved at €2,000+ with clear path to €2,500). Household income ≥ 5,000 EUR/month before packing a single box.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 1.4 — Income tracking -->
+      <div class="step">
+        <div class="step-header" onclick="toggleStep(this)">
+          <span class="step-num">01.4</span>
+          <div class="step-title-row">
+            <h3>Set Up Income / Expense / Savings Tracker</h3>
+            <div class="step-subtitle">Build this the week you sign a contract — run it every month from day one</div>
+          </div>
+          <div class="step-meta">
+            <span class="step-deadline">When first contract signed</span>
+            <svg class="step-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <div class="step-content">
+          <table class="action-table">
+            <thead><tr><th>What</th><th>How to Set It Up</th><th>Tool</th><th>When</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="col-what"><span class="who chinu">Chinu</span> Personal finance sheet</td>
+                <td>Tab: <strong>Chinu</strong>. Columns: Month | Gross Income (GBP/EUR) | Net Received | Fixed Expenses | Variable Expenses | Total Spent | Saved This Month | Cumulative Saved. Fill in on the 1st of every month. Highlight any month where savings fall below target.</td>
+                <td>Google Sheets (shared with Joao)</td>
+                <td><span class="by-tag">Week of first payslip</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who joao">Joao</span> Personal finance sheet</td>
+                <td>Tab: <strong>Joao</strong>. Same column structure as Chinu's tab. Separate tracking keeps accountability personal — you can each see your own velocity, not just the household number.</td>
+                <td>Same Google Sheets file</td>
+                <td><span class="by-tag">Week of first payslip</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Combined household tab</td>
+                <td>Tab: <strong>Household</strong>. Auto-pulls from Chinu + Joao tabs. Shows: Total Income | Shared Expenses (rent, groceries, utilities) | Individual Discretionary | Total Household Saved | Running Total (down payment progress). Add a visual progress bar or % to target (e.g. "€12,400 of €55,000 down payment saved — 22.5%").</td>
+                <td>Google Sheets formulas — link cells from each personal tab</td>
+                <td><span class="by-tag">Same week</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Monthly review ritual</td>
+                <td>Every 1st of the month: each fills in their tab within 24h of payslip arriving. Then review the Household tab together — note any variance from target, call out any category that overspent. This is a 20-minute ritual, not a fight.</td>
+                <td>Shared Google Sheet · Set calendar reminder</td>
+                <td><span class="by-tag">1st of every month</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Currency handling (London → Zagreb transition)</td>
+                <td>In London: income may arrive in GBP. Convert at market rate (use Wise or Google) and log EUR equivalent. Once in Croatia: income should ideally be contracted in EUR. Note exchange rate used each month — it matters for visa income proofs.</td>
+                <td>wise.com for rate reference</td>
+                <td><span class="by-tag">Every entry</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="outcome-box">
+            <div class="outcome-label">What You Get</div>
+            <div class="outcome-text">At any moment: Chinu's savings total. Joao's savings total. Combined household total. % progress toward down payment. Clean 12-month income history ready for the Croatian mortgage application in Year 2–3. No scrambling for numbers when the bank asks.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- end phase 1 -->
+
+  <!-- ════════ PHASE 2 ════════ -->
+  <div class="phase-block">
+    <div class="phase-header terra">
+      <div class="phase-badge terra">Phase 02</div>
+      <div class="phase-header-text">
+        <h2>Digital Nomad Visa Prep &amp; Application</h2>
+        <div class="phase-timing">Months 3 – 4 &nbsp;·&nbsp; While still in London + first weeks in Croatia</div>
+      </div>
+      <div class="phase-goal-text">"Secure 18-month legal stay in Croatia as a British citizen."</div>
+    </div>
+    <div class="phase-body">
+
+      <!-- 2.0 British citizen route -->
+      <div class="step open">
+        <div class="step-header" onclick="toggleStep(this)">
+          <span class="step-num">02.0</span>
+          <div class="step-title-row">
+            <h3>Understand Your Route as British Citizens</h3>
+            <div class="step-subtitle">UK passport = no visa required to enter Croatia — this determines exactly how you apply</div>
+          </div>
+          <div class="step-meta">
+            <span class="step-deadline terra">Read first</span>
+            <svg class="step-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <div class="step-content">
+          <table class="action-table">
+            <thead><tr><th>What</th><th>Detail</th><th>Source</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> You are eligible — no visa required</td>
+                <td>British citizens are non-EU/EEA nationals — exactly who this permit is for. Crucially, UK passport holders do <strong>not</strong> need a visa to enter Croatia. This means you skip the embassy/consulate/VFS route entirely. You apply <strong>online from London</strong> and can also apply in person at a Croatian police station.</td>
+                <td>mup.gov.hr/aliens-281621/stay-and-work/temporary-stay-of-digital-nomads/286833</td>
+                <td><span class="by-tag terra">Confirmed</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Your application route: Online from London</td>
+                <td>Apply online at <strong>digitalnomadscroatia.mup.hr</strong> before leaving the UK. MUP explicitly states: if you do not have a Croatian address yet, you can provide a <strong>temporary address</strong> (hotel, hostel, or Airbnb reservation) as your intended address. <strong>Book an Airbnb for ~20 days</strong> in Zagreb or Rijeka — use that as your application address. Your application is automatically routed to the correct police station for that area.</td>
+                <td>mup.gov.hr — official guidance on address for first-time applicants</td>
+                <td><span class="by-tag terra">Month 3</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> What "no visa required" means for the process</td>
+                <td>If you are not a visa-required national and you submit online: <strong>you may remain in Croatia until the decision becomes enforceable</strong> (MUP's words). You do not need to wait in London for approval before entering. You can arrive, live in the Airbnb, and the decision comes through while you are already there. No embassy trips, no VFS, no D-visa needed.</td>
+                <td>mup.gov.hr — "IF YOU ARE NOT REQUIRED TO HOLD A VISA" section</td>
+                <td><span class="by-tag terra">Know this</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Income requirement (current)</td>
+                <td>Minimum: <strong>€3,295/month per person</strong> (2.5× Croatian average net salary — updated by Croatian Bureau of Statistics). Per person, not household — both must meet it individually. Alternative: €39,540 in savings for 12-month stay, or €59,310 for 18-month stay.</td>
+                <td>mup.gov.hr — means of subsistence section</td>
+                <td><span class="by-tag terra">Confirm before applying</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="outcome-box terra">
+            <div class="outcome-label">The Plan in Plain English</div>
+            <div class="outcome-text">Apply online from London → book 20-day Airbnb as your address → fly to Croatia → register Airbnb address at MUP within 3 days → spend 20 days finding a long-term flat → sign lease → return to MUP and update address → permit processes while you're already living there. No embassy. No VFS. No waiting in London.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2.1 Document gathering -->
+      <div class="step">
+        <div class="step-header" onclick="toggleStep(this)">
+          <span class="step-num">02.1</span>
+          <div class="step-title-row">
+            <h3>Gather All Required Documents — Apply Online from London</h3>
+            <div class="step-subtitle">Every item is mandatory — missing one = application rejected. Some items take 3–4 weeks to arrive.</div>
+          </div>
+          <div class="step-meta">
+            <span class="step-deadline terra">Month 3 Weeks 1–4</span>
+            <svg class="step-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <div class="step-content">
+          <table class="action-table">
+            <thead><tr><th>Document</th><th>How to Get It</th><th>Where / Cost</th><th>By</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Valid passport</td>
+                <td>Must be valid for at least 3 months AFTER your intended end of stay (18-month stay = passport valid for 21+ months from entry). Check now. If under threshold, renew immediately — standard UK renewal ~3 weeks, fast-track ~1 week.</td>
+                <td>gov.uk/renew-adult-passport · Standard: £82.50 · Fast-track: £142</td>
+                <td><span class="by-tag terra">Day 1 of Month 3</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> UK Criminal Record Certificate (ACRO)</td>
+                <td>Apply online at ACRO for a Police Certificate. Standard: ~10 working days. Premium: ~5 days. <strong>Critical: must be no older than 6 months when you submit the application.</strong> Time it carefully — apply at Month 3 Week 1, submit application before 6 months is up.</td>
+                <td>acro.police.uk · Standard: £55 · Premium: £75</td>
+                <td><span class="by-tag terra">Month 3 Week 1</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Legalise (Apostille) the criminal record</td>
+                <td>Once ACRO certificate arrives, send to FCDO for Apostille stamp. This verifies it for Croatian authorities. Takes 5–15 working days. Order fast-track. MUP requires the document legalised per their guidance on document legalisation.</td>
+                <td>gov.uk/get-document-legalised · Standard: £30 · Fast-track: £75</td>
+                <td><span class="by-tag terra">Month 3 Week 3</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Proof of remote employment</td>
+                <td>Must prove employer is NOT registered in Croatia and you work remotely for them. Get: (1) employment contract showing foreign company + remote work clause, AND (2) official employer letter on letterhead stating company is foreign-registered, you work remotely, your role and salary. MUP accepts a statement from employer as proof.</td>
+                <td>Request from your HR / employer · Free</td>
+                <td><span class="by-tag terra">Month 3 Week 1</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Proof of income — last 6 months payslips</td>
+                <td>6 months of payslips showing consistent income of <strong>€3,295+/month</strong> (or GBP equivalent at current rate). If newly employed and don't have 6 months yet, supplement with bank statements showing savings of €39,540+ (12 months stay) or €59,310+ (18 months stay).</td>
+                <td>Your employer's HR portal / payroll system</td>
+                <td><span class="by-tag terra">Month 3 Week 2</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Bank statements — last 3 months</td>
+                <td>Download official bank statements showing regular salary deposits. Must be clean — no unexplained large withdrawals. Stamp/authenticate with bank if applying via consulate.</td>
+                <td>Your UK bank online portal · Free</td>
+                <td><span class="by-tag terra">Month 3 Week 2</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Private health insurance</td>
+                <td>Must be: valid in Croatia, covering full duration of stay, minimum €30,000 emergency coverage. Best options for digital nomads: SafetyWing Nomad Insurance (cheapest, widely accepted), Cigna Global, AXA International. Buy BEFORE submitting application — it's a prerequisite.</td>
+                <td>safetywing.com (~€50–60/month) · cigna.com/global · axa.com</td>
+                <td><span class="by-tag terra">Month 3 Week 3</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Proof of Croatian accommodation</td>
+                <td>A confirmed address in Croatia is required. Options: signed short-term rental agreement, confirmed Airbnb/Flatio booking, or hotel reservation. Must show a real address (street, city, postcode). This determines which MUP office handles your application.</td>
+                <td>flatio.com · airbnb.com · njuskalo.hr</td>
+                <td><span class="by-tag terra">Month 3 Week 4</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Completed application form (1A)</td>
+                <td>Download Form 1A from Croatian Ministry of Interior website. Fill out in full — do not leave blanks. If applying via VFS Global, form is integrated into their online portal.</td>
+                <td>mup.gov.hr · vfsglobal.com (UK portal)</td>
+                <td><span class="by-tag terra">Month 3 Week 4</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="outcome-box terra">
+            <div class="outcome-label">Document Checklist Summary</div>
+            <div class="outcome-text">✓ Passport (21+ months validity) · ✓ 2 passport photos (45×35mm) · ✓ ACRO certificate (apostilled, under 6 months old) · ✓ Employment contract + employer letter · ✓ 6 months payslips (€3,295+/month) · ✓ 3 months bank statements · ✓ Health insurance certificate · ✓ Croatian address proof · ✓ Completed Form 1A</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2.2 VFS Application -->
+      <div class="step">
+        <div class="step-header" onclick="toggleStep(this)">
+          <span class="step-num">02.2</span>
+          <div class="step-title-row">
+            <h3>Submit Online Application from London + Book Airbnb as Address</h3>
+            <div class="step-subtitle">British citizens apply online — no embassy visit, no VFS, no waiting in London for approval</div>
+          </div>
+          <div class="step-meta">
+            <span class="step-deadline terra">Month 3 Week 4</span>
+            <svg class="step-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <div class="step-content">
+          <table class="action-table">
+            <thead><tr><th>Step</th><th>How</th><th>Where / Cost</th><th>By</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Book ~20-day Airbnb in Zagreb or Rijeka</td>
+                <td>You need a Croatian address to submit your application. MUP explicitly states that first-time applicants without a permanent address <strong>can use a temporary address (hotel, hostel, or Airbnb reservation)</strong> as their intended stay address. Book a well-located flat in Zagreb (Gornji Grad, Maksimir, Novi Zagreb) or Rijeka for ~20 days. This is your application address <em>and</em> your landing pad while you find long-term housing. Keep the confirmation email — you'll reference it on the application form.</td>
+                <td>airbnb.com · Budget: ~€600–900 for 20 nights (Zagreb/Rijeka)</td>
+                <td><span class="by-tag terra">Month 3 Week 3</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Fill in Form 1a (online)</td>
+                <td>Go to <strong>digitalnomadscroatia.mup.hr</strong> — MUP's official online application portal. Fill in Form 1a for each person separately. Enter the Airbnb address as your "address of intended stay in the Republic of Croatia." Upload all required documents as PDFs (max 2MB each, clearly labelled). Submit. You will receive an <strong>automatic confirmation email</strong> immediately — keep it.</td>
+                <td>digitalnomadscroatia.mup.hr · Free to submit online</td>
+                <td><span class="by-tag terra">Month 3 Week 4</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Application is routed to local police station</td>
+                <td>MUP automatically routes your application to the police administration/station covering your Airbnb address. A case worker is assigned. They may contact you by email requesting additional documentation — respond promptly. You will hear from them after submission.</td>
+                <td>Your case worker contacts you by email</td>
+                <td><span class="by-tag terra">After submission</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Fly to Croatia — you can enter and stay during processing</td>
+                <td>As British citizens who are not visa-required nationals, MUP states: <strong>"the third-country national may remain in the Republic of Croatia until the decision on the application becomes enforceable."</strong> This means you do not need to wait in London for approval before travelling. Fly to Croatia, stay in your Airbnb, and the decision comes through while you are already there living normally.</td>
+                <td>Book flights once online application is submitted and confirmation received</td>
+                <td><span class="by-tag terra">Month 4</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Fees (paid after stay is granted at police station)</td>
+                <td>For British citizens applying at/via police station route: <strong>€46.45</strong> for granting temporary stay + <strong>€9.29</strong> administrative fee + <strong>€31.85</strong> for biometric residence card = <strong>~€87.59 per person</strong>. These are paid when you attend MUP in Croatia after approval — not upfront during online application.</td>
+                <td>Pay at MUP police station · ~€87.59 per person</td>
+                <td><span class="by-tag terra">At MUP after approval</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="outcome-box terra">
+            <div class="outcome-label">Key Difference from the Old Advice</div>
+            <div class="outcome-text">You do NOT go through VFS Global. VFS is only for nationals who need a visa to enter Croatia. British citizens apply online directly to MUP, use an Airbnb as their initial address, and can be in Croatia while the application processes. No embassy queues, no £50 VFS service charges, no waiting for a D-visa stamp.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2.3 Two-step MUP registration on arrival -->
+      <div class="step">
+        <div class="step-header" onclick="toggleStep(this)">
+          <span class="step-num">02.3</span>
+          <div class="step-title-row">
+            <h3>On Arrival — Two-Step MUP Registration (Airbnb → Long-Term Flat)</h3>
+            <div class="step-subtitle">Register Airbnb within 3 days of landing. Find long-term flat within 20 days. Return to MUP. Done.</div>
+          </div>
+          <div class="step-meta">
+            <span class="step-deadline terra">Days 1–20 in Croatia</span>
+            <svg class="step-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <div class="step-content">
+          <table class="action-table">
+            <thead><tr><th>What</th><th>How</th><th>Where</th><th>By</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="col-what">🏠 <strong>STEP 1</strong> — Register Airbnb address at MUP</td>
+                <td>MUP law requires third-country nationals to register their temporary residence address <strong>within 3 days of entry</strong>. Go to the police station whose district covers your Airbnb address. Bring: passport + Airbnb booking confirmation. Complete <strong>Form 16a</strong> (Obrazac 16a — the address registration form, not the visa application form). This is a quick admin visit, not a visa appointment — no biometrics yet at this stage.</td>
+                <td>Local police station for your Airbnb address — find at policija.gov.hr · Free</td>
+                <td><span class="by-tag terra">Day 3 maximum</span></td>
+              </tr>
+              <tr>
+                <td class="col-what">🔍 <strong>STEP 1b</strong> — Actively hunt for a long-term flat (Days 1–20)</td>
+                <td>While staying in your Airbnb: search for long-term rental (6–12 month lease minimum). Target areas: Zagreb — Maksimir, Trnje, Trešnjevka (~€700–1,000/month for a 1-bed); Rijeka — Centar, Gornja Vežica (~€500–750/month, cheaper, coastal). Platforms: Njuškalo.hr (main Croatian rental site), Crozilla.com, Facebook groups ("Stanovi Zagreb najam", "Stanovi Rijeka"). Once you have a signed lease — you are ready for Step 2.</td>
+                <td>njuskalo.hr · crozilla.com · Facebook rental groups</td>
+                <td><span class="by-tag terra">Days 1–18</span></td>
+              </tr>
+              <tr>
+                <td class="col-what">📋 <strong>STEP 2</strong> — Return to MUP with new lease and update address</td>
+                <td>Once you have a signed long-term lease: return to the police station (same one if you're staying in the same district, or the new district's station if different area). Submit Form 16a again with the new address. Bring: passport + signed lease agreement. MUP updates your registered address. This is also when your biometric residence card gets issued — MUP will take fingerprints and photo at this visit. <strong>Note on landlord tax:</strong> registering a lease at MUP notifies the tax office — some landlords add ~7% to rent to cover this. Factor it into negotiations before signing.</td>
+                <td>Police station for your new address · ~€87.59 total fees per person paid here</td>
+                <td><span class="by-tag terra">Within 20 days of arrival</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Collect biometric residence card</td>
+                <td>After fingerprints and photo at Step 2 MUP visit: you receive a white temporary card immediately. Your permanent biometric residence card is ready to collect ~3 weeks later at the same station. This card is your main Croatian ID — carry it at all times. Do not lose it.</td>
+                <td>Same MUP police station · Collect ~3 weeks after Step 2</td>
+                <td><span class="by-tag terra">~Week 5 after arrival</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Get OIB (Croatian tax number)</td>
+                <td>Once you have registered your address at MUP (either Step 1 or Step 2), visit the nearest Porezna Uprava with your passport + address registration confirmation. OIB is free, usually issued same day. You need it for: banking, contracts, HZZO health insurance, and obrt registration later.</td>
+                <td>porezna-uprava.gov.hr — local branch · Free</td>
+                <td><span class="by-tag terra">After Step 1 MUP registration</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Open Croatian bank account</td>
+                <td>Once OIB in hand: Revolut Croatia (fastest — open digitally, EUR-friendly), Erste Bank or PBZ (traditional — better for mortgage paper trail in Year 3). Bring: OIB + passport + biometric card (white temporary card accepted initially). A local account makes rent and daily life easier from Day 1.</td>
+                <td>revolut.com · erste.hr · pbz.hr</td>
+                <td><span class="by-tag terra">Week 3</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="outcome-box terra">
+            <div class="outcome-label">Full Arrival Sequence</div>
+            <div class="outcome-text"><strong>Day 1:</strong> Land in Croatia, check into Airbnb. <strong>Day 3:</strong> Register Airbnb at MUP (Form 16a). Get OIB. <strong>Days 1–18:</strong> Search for long-term flat. <strong>Day ~18:</strong> Sign lease. <strong>Day ~19:</strong> Return to MUP with lease, update address, give biometrics — fees paid here (~€87.59/person). <strong>Week 5:</strong> Collect biometric residence card. Open bank account. Permit processing continues until MUP formally confirms granted stay.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2.4 Croatian classes -->
+      <div class="step">
+        <div class="step-header" onclick="toggleStep(this)">
+          <span class="step-num">02.4</span>
+          <div class="step-title-row">
+            <h3>Enrol in Croatian Language Classes</h3>
+            <div class="step-subtitle">Start Week 1 of arrival — before life gets busy and it never happens</div>
+          </div>
+          <div class="step-meta">
+            <span class="step-deadline terra">Month 4 Week 1 (arrival)</span>
+            <svg class="step-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <div class="step-content">
+          <table class="action-table">
+            <thead><tr><th>What</th><th>How</th><th>Where / Cost</th><th>By</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Find a structured course</td>
+                <td>Options: (A) Croatian language school in Zagreb — group classes 2–3x/week, ~3 months per level. (B) Private tutor 1-on-1 — faster progress, more expensive. (C) A2 Jezična škola (Zagreb) or Croaticum (University of Zagreb) — both offer expat-friendly beginner programmes. Book the first lesson before the end of Week 1 arrival — if you wait, it won't happen.</td>
+                <td>croaticum.hr · a2.hr · hr.superprof.com for tutors · €80–200/month depending on format</td>
+                <td><span class="by-tag terra">Week 1 of arrival</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Daily practice app (supplement)</td>
+                <td>Pimsleur Croatian (audio — good for commuting) or Clozemaster (grammar in context). Use 15 minutes/day minimum. Apps alone will not be enough — pair with real classes.</td>
+                <td>pimsleur.com (paid) · clozemaster.com (free tier) · Duolingo Croatian (free, limited)</td>
+                <td><span class="by-tag terra">Day 1</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Why this matters practically</td>
+                <td>Croatian is required to: navigate MUP appointments without needing a translator, communicate with landlords, build local friendships, feel at home within 12 months rather than 3 years. Also: MUP officers will be noticeably warmer if you make the effort.</td>
+                <td>—</td>
+                <td><span class="by-tag terra">Ongoing</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Milestone: A2 level by Month 12</td>
+                <td>Realistic target: A2 (basic conversational — can handle shops, transport, simple admin) within 8–10 months of consistent 2–3 classes/week. B1 (intermediate) by Month 18 = goal. This is achievable and meaningful.</td>
+                <td>CEFR language framework reference</td>
+                <td><span class="by-tag terra">Month 12</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="outcome-box terra">
+            <div class="outcome-label">Outcome</div>
+            <div class="outcome-text">Both enrolled in structured Croatian classes by Week 1 of arrival. A2 level targeted by Month 12, B1 by Month 18. By the time you're applying for the obrt-based stay, you can handle basic Croatian admin independently.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- end phase 2 -->
+
+  <!-- ════════ PHASE 3 ════════ -->
+  <div class="phase-block">
+    <div class="phase-header sage">
+      <div class="phase-badge sage">Phase 03</div>
+      <div class="phase-header-text">
+        <h2>Move &amp; Stabilize</h2>
+        <div class="phase-timing">Month 4 – 15 &nbsp;·&nbsp; The golden savings window</div>
+      </div>
+      <div class="phase-goal-text">"Arrive, register legally, and build the war chest."</div>
+    </div>
+    <div class="phase-body">
+
+      <!-- 3.1 Arrival settled -->
+      <div class="step open">
+        <div class="step-header" onclick="toggleStep(this)">
+          <span class="step-num">03.1</span>
+          <div class="step-title-row">
+            <h3>Settle In — Long-Term Flat Secured, Admin Closed Out</h3>
+            <div class="step-subtitle">By now: lease signed, address updated at MUP, OIB obtained, bank open. Confirm all loose ends before Month 4 is over.</div>
+          </div>
+          <div class="step-meta">
+            <span class="step-deadline sage">Month 4 — End of Week 5</span>
+            <svg class="step-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <div class="step-content">
+          <table class="action-table">
+            <thead><tr><th>What</th><th>How</th><th>Where</th><th>By</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Confirm biometric residence card collected</td>
+                <td>~3 weeks after the Step 2 MUP visit (long-term lease registration), return to collect your biometric card. Bring white temporary card + passport. This is your main Croatian ID — carry it at all times. Do NOT lose it.</td>
+                <td>Same MUP police station as your long-term address registration</td>
+                <td><span class="by-tag sage">Week 5 of arrival</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Confirm OIB obtained</td>
+                <td>Should be done in Week 1–2 (Phase 2). If not done: go to Porezna Uprava with passport + address registration confirmation. Free, same-day. OIB needed for everything going forward.</td>
+                <td>porezna-uprava.gov.hr — local branch</td>
+                <td><span class="by-tag sage">If not yet done</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Confirm Croatian bank account open</td>
+                <td>Should be done in Phase 2. If not done: go to Revolut or Erste Bank with OIB + passport + biometric card. Having a local account makes rent, utilities, and daily life significantly easier.</td>
+                <td>revolut.com · erste.hr · pbz.hr</td>
+                <td><span class="by-tag sage">If not yet done</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Set up utilities + internet</td>
+                <td>Arrange electricity (HEP — hep.hr), gas if applicable, and broadband (A1, HT Momax, or Iskon). Most landlords handle electricity — confirm in lease. Internet: order before arriving if possible, or first week. You need reliable internet to work remotely from Day 1.</td>
+                <td>hep.hr · a1.hr · iskon.hr</td>
+                <td><span class="by-tag sage">Week 3–4</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="outcome-box sage">
+            <div class="outcome-label">Outcome</div>
+            <div class="outcome-text">Long-term flat locked in. Biometric residence card collected. OIB secured. Bank open. Utilities running. You are fully legally and practically settled. The 11-month savings sprint begins now.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3.2 Financial management -->
+      <div class="step">
+        <div class="step-header" onclick="toggleStep(this)">
+          <span class="step-num">03.2</span>
+          <div class="step-title-row">
+            <h3>Monthly Financial Management</h3>
+            <div class="step-subtitle">The 11-month savings sprint — this is the strongest window</div>
+          </div>
+          <div class="step-meta">
+            <span class="step-deadline sage">Month 4–15</span>
+            <svg class="step-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <div class="step-content">
+          <table class="action-table">
+            <thead><tr><th>What</th><th>How</th><th>Where / Tool</th><th>By</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Track income every month</td>
+                <td>Use the income/expense tracker built in Step 01.4. Fill in both personal tabs (Chinu + Joao) within 24h of payslip. Review the Household tab together on the 1st. Targets: Chinu saved this month ✓ | Joao saved this month ✓ | Running total vs down payment goal ✓. This data becomes your Croatian bank application in Year 2–3.</td>
+                <td>Google Sheets tracker from Step 01.4</td>
+                <td><span class="by-tag sage">Monthly · 1st</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Stick to living cost budget</td>
+                <td>Rent: 1,000 EUR · Utilities: 200 · Groceries: 550 · Dog: 90 · Lifestyle: 350 · Transport: 120. Total: ~2,300–2,400/month</td>
+                <td>Track on Splitwise or shared Google Sheet</td>
+                <td><span class="by-tag sage">Monthly</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Transfer savings monthly</td>
+                <td>At 5,000 EUR income → save 2,600 EUR/month. Transfer to dedicated savings account on the 1st of each month.</td>
+                <td>Revolut Vaults or Erste savings account</td>
+                <td><span class="by-tag sage">1st of month</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Do NOT open obrt yet</td>
+                <td>Resist the temptation. No obrt before Month 13. Premature opening resets your legal status clock and complicates the visa transition.</td>
+                <td>—</td>
+                <td><span class="by-tag sage">Until Month 13</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="outcome-box sage">
+            <div class="outcome-label">Savings Projection</div>
+            <div class="outcome-text">12 months at 2,600 EUR/month = ~31,200 EUR saved. Full 18-month digital nomad window = ~46,800 EUR. This covers the majority of your 50–60k EUR down payment.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3.3 Croatian classes — ongoing -->
+      <div class="step">
+        <div class="step-header" onclick="toggleStep(this)">
+          <span class="step-num">03.3</span>
+          <div class="step-title-row">
+            <h3>Croatian Classes — Keep the Momentum</h3>
+            <div class="step-subtitle">Started in Phase 2. Don't let work kill the habit here.</div>
+          </div>
+          <div class="step-meta">
+            <span class="step-deadline sage">Month 4–15 · Ongoing</span>
+            <svg class="step-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <div class="step-content">
+          <table class="action-table">
+            <thead><tr><th>Milestone</th><th>What to Work On</th><th>Checkpoint</th><th>By</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> A1 → A2 consolidation</td>
+                <td>Months 4–8: Focus on practical survival Croatian. Greetings, directions, MUP vocabulary, shopping, talking to your landlord. Don't aim for perfection — aim for usable.</td>
+                <td>Can handle a MUP admin interaction without Google Translate</td>
+                <td><span class="by-tag sage">Month 8</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> A2 → B1 push</td>
+                <td>Months 9–15: Build conversational confidence. Talk to neighbours. Order without pointing. Understand the gist of what your landlord is saying. Practice with Croatian coworkers or language exchange partners (apps: Tandem, HelloTalk).</td>
+                <td>Can hold a 5-minute conversation on a familiar topic without switching to English</td>
+                <td><span class="by-tag sage">Month 15</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Budget: keep it in the plan</td>
+                <td>Croatian classes: budget €80–150/month each. This is a non-negotiable lifestyle cost during Year 1 — it pays dividends in every MUP interaction, landlord negotiation, and social integration you'll have for years.</td>
+                <td>Add to expense tracker as fixed cost</td>
+                <td><span class="by-tag sage">Monthly</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="outcome-box sage">
+            <div class="outcome-label">Language Outcome by Month 15</div>
+            <div class="outcome-text">B1 conversational Croatian. Can navigate MUP, local admin, daily life, and basic professional contexts without a translator. By the time you're doing the obrt registration and MUP stay renewal, you're not going in blind.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- end phase 3 -->
+
+  <!-- ════════ PHASE 4 ════════ -->
+  <div class="phase-block">
+    <div class="phase-header gold">
+      <div class="phase-badge gold">Phase 04</div>
+      <div class="phase-header-text">
+        <h2>Obrt Switch Preparation</h2>
+        <div class="phase-timing">Months 13 – 15 &nbsp;·&nbsp; Do NOT wait until Month 17</div>
+      </div>
+      <div class="phase-goal-text">"Transition to self-employment cleanly and on time."</div>
+    </div>
+    <div class="phase-body">
+
+      <div class="step open">
+        <div class="step-header" onclick="toggleStep(this)">
+          <span class="step-num">04.1</span>
+          <div class="step-title-row">
+            <h3>Month 13 — Pre-Flight Checks</h3>
+            <div class="step-subtitle">Confirm everything before registering a single thing</div>
+          </div>
+          <div class="step-meta">
+            <span class="step-deadline">Month 13</span>
+            <svg class="step-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <div class="step-content">
+          <table class="action-table">
+            <thead><tr><th>What</th><th>How</th><th>Where</th><th>By</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Confirm income stability</td>
+                <td>Check: Have both been earning consistently for 9+ months? No contract gaps? If one person has instability, delay obrt by 1 month until stable.</td>
+                <td>Review income tracking sheet</td>
+                <td><span class="by-tag">Month 13 Week 1</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Get employer sign-off</td>
+                <td>Email HR/manager: "I'm planning to convert to a contractor arrangement in Croatia. Is the company open to a service agreement / B2B invoice model?" Get written confirmation.</td>
+                <td>Email to employer</td>
+                <td><span class="by-tag">Month 13 Week 2</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Choose NKD activity code</td>
+                <td>Look up the correct NKDŠ code that matches your work (IT services, marketing, sales consulting, etc.). Wrong code = wrong tax classification.</td>
+                <td>porezna-uprava.gov.hr · HGK (Croatian Chamber of Trades)</td>
+                <td><span class="by-tag">Month 13 Week 3</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-header" onclick="toggleStep(this)">
+          <span class="step-num">04.2</span>
+          <div class="step-title-row">
+            <h3>Month 14 — Register Paušalni Obrt</h3>
+            <div class="step-subtitle">The legal and administrative registration process</div>
+          </div>
+          <div class="step-meta">
+            <span class="step-deadline">Month 14</span>
+            <svg class="step-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <div class="step-content">
+          <table class="action-table">
+            <thead><tr><th>What to Register</th><th>How</th><th>Where</th><th>By</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Register obrt at HGK</td>
+                <td>Bring: Passport + OIB + Croatian address proof + NKD code. Fill in obrt registration form. Costs ~50–100 HRK. Choose paušalni model (flat tax).</td>
+                <td>hgk.hr or local Chamber of Crafts office</td>
+                <td><span class="by-tag">Month 14 Week 1</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Register with Tax Office (Porezna)</td>
+                <td>Bring obrt registration + OIB. Elect into paušalni tax scheme. Annual income limit for paušalni: 300,000 HRK (~40k EUR).</td>
+                <td>porezna-uprava.gov.hr — local branch</td>
+                <td><span class="by-tag">Month 14 Week 1</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Register with HZZO (health)</td>
+                <td>Register for Croatian public health insurance. Bring: OIB + obrt registration. Monthly contribution: ~200 EUR per person.</td>
+                <td>hzzo.hr — local branch</td>
+                <td><span class="by-tag">Month 14 Week 2</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Register with HZMO (pension)</td>
+                <td>Register for pension contributions. Monthly: ~100–120 EUR per person. Bring same documents as HZZO.</td>
+                <td>mirovinsko.hr — local branch</td>
+                <td><span class="by-tag">Month 14 Week 2</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Set up B2B invoice system</td>
+                <td>Simple option: use Wave (free) or Fakturo. Issue monthly invoice to employer in EUR. Keep copies of every invoice.</td>
+                <td>waveapps.com · fakturo.hr</td>
+                <td><span class="by-tag">Month 14 Week 3</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="outcome-box">
+            <div class="outcome-label">Monthly Cost Per Person After Obrt</div>
+            <div class="outcome-text">HZZO health: ~200 EUR + Pension: ~120 EUR + Flat tax: ~100 EUR = <strong>~420 EUR/month per person</strong> in mandatory contributions. Budget accordingly — household obrt cost = ~840 EUR/month.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-header" onclick="toggleStep(this)">
+          <span class="step-num">04.3</span>
+          <div class="step-title-row">
+            <h3>Month 15 — Apply for Temporary Residence (Self-Employment / Work Basis)</h3>
+            <div class="step-subtitle">Obrt registered ✓ — now apply for temporary residence before the digital nomad permit expires at Month 18. Three months buffer. Use every day of it.</div>
+          </div>
+          <div class="step-meta">
+            <span class="step-deadline">Month 15</span>
+            <svg class="step-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <div class="step-content">
+          <table class="action-table">
+            <thead><tr><th>What</th><th>How</th><th>Where / Source</th><th>By</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Confirm obrt pre-conditions are met</td>
+                <td>Before filing anything, confirm you have <em>all</em> of: HGK obrt certificate (from Step 04.2) · Porezna Uprava paušalni tax registration · HZZO health insurance active · HZMO pension registered · At least 1–2 months of invoices issued to your foreign employer · Bank statements showing income for those months. Missing any one of these = application incomplete. Fix first.</td>
+                <td>Check against Step 04.2 documents</td>
+                <td><span class="by-tag">Month 15 Week 1</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Prepare passport photo — Croatian spec</td>
+                <td>Required size: <strong>3×3.5 cm</strong> (Croatian biometric spec — different from UK standard 45×35mm). Get this printed specifically for the Croatian application. Take 4 copies. Do not use leftover UK photos — wrong size causes rejection.</td>
+                <td>Any photo shop or print studio · ~€2–5</td>
+                <td><span class="by-tag">Month 15 Week 1</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Assemble the full document pack</td>
+                <td>Per <strong>gov.hr/en/registration-of-temporary-residence-for-third-country-nationals/1210</strong>, required documents are: (1) Completed <strong>Form 1a</strong> — Application for Temporary Residence (download from mup.gov.hr or gov.hr) · (2) <strong>3×3.5cm colour photo</strong> · (3) Copy of valid passport (valid for 3+ months beyond intended stay end date) · (4) Proof of health insurance — HZZO registration confirmation · (5) Proof of means of support — bank statements + last 3 months invoices proving obrt income · (6) Proof of grounds for residence — obrt certificate from HGK + NKD business activity code + Porezna paušalni registration. <strong>Note:</strong> criminal record certificate is <em>NOT required</em> for this application — you already provided it for the digital nomad permit (first temporary residence only).</td>
+                <td>gov.hr · mup.gov.hr · Form 1a download link on gov.hr page</td>
+                <td><span class="by-tag">Month 15 Week 1–2</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Submit in person at local police administration/station</td>
+                <td>As British citizens (no visa required), you submit at the <strong>police administration or police station at your place of residence</strong> — the same station that covers your long-term flat address. You do <em>not</em> need to go to an embassy or consulate. Attend in person, bring originals + 2 copies of everything. Foreign documents (employer contracts, bank statements) must be in Croatian or English — Croatian translation by an authorised translator speeds processing. MUP issues you a <strong>receipt confirming submission</strong> — this is critical, keep it safe.</td>
+                <td>Your local police station (find at policija.gov.hr)</td>
+                <td><span class="by-tag">Month 15 Week 2–3</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> You can remain in Croatia while it processes</td>
+                <td>gov.hr explicitly states: <em>"Third-country nationals who submitted their first application for temporary residence… before the expiry of the period of short-term stay may remain in the Republic of Croatia until the decision on their application becomes enforceable."</em> You submitted before the digital nomad expires (Month 18) — so even when the nomad permit runs out, your filing receipt protects your right to stay. Do <strong>not</strong> travel out of Croatia unnecessarily during this window.</td>
+                <td>gov.hr/en/registration-of-temporary-residence-for-third-country-nationals/1210</td>
+                <td><span class="by-tag">Month 15–18+</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> What you get: 1-year temporary residence, renewable</td>
+                <td>Temporary residence for work/self-employment is granted for <strong>1 year</strong> (per gov.hr). Unlike the digital nomad permit (18 months, then 6-month gap required before reapplying), this permit is renewed annually with no mandatory gap. <strong>Critically: every year of this permit counts toward the 5-year uninterrupted residence needed for long-term/permanent residency.</strong> The clock is running.</td>
+                <td>gov.hr — Requirements for long-term residence section</td>
+                <td><span class="by-tag">Know this</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="outcome-box">
+            <div class="outcome-label">Timeline Logic</div>
+            <div class="outcome-text"><strong>Month 14:</strong> Obrt registered, HZZO/HZMO enrolled, first invoices issued. <strong>Month 15:</strong> Form 1a submitted in person at police station — receipt in hand. <strong>Month 18:</strong> Digital nomad expires — receipt protects legal status through processing. <strong>Month 16–18:</strong> New temporary residence approved (typically 30–60 days). <strong>Year 2–5:</strong> Renew annually. 5-year clock runs. <strong>Year 5:</strong> Apply for long-term residence. <strong>Year 7–8:</strong> Citizenship eligible.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- end phase 4 -->
+
+  <!-- ════════ PHASE 5 ════════ -->
+  <div class="phase-block">
+    <div class="phase-header terra">
+      <div class="phase-badge terra">Phase 05</div>
+      <div class="phase-header-text">
+        <h2>New Stay Approved + Year 2 Renewal</h2>
+        <div class="phase-timing">Months 16 – 18 &amp; annually &nbsp;·&nbsp; Processing window + first renewal cycle</div>
+      </div>
+      <div class="phase-goal-text">"Application filed, protected status active — receive new card and set up annual renewal rhythm."</div>
+    </div>
+    <div class="phase-body">
+
+      <div class="step open">
+        <div class="step-header" onclick="toggleStep(this)">
+          <span class="step-num">05.1</span>
+          <div class="step-title-row">
+            <h3>After Filing — What Happens Next</h3>
+            <div class="step-subtitle">You filed at Month 15. Here's the processing window and what to watch for.</div>
+          </div>
+          <div class="step-meta">
+            <span class="step-deadline terra">Months 16–18</span>
+            <svg class="step-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <div class="step-content">
+          <table class="action-table">
+            <thead><tr><th>What</th><th>How to Handle It</th><th>Where</th><th>By</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> MUP receipt = your protection</td>
+                <td>The filing receipt from Step 04.3 is your legal right to remain in Croatia while processing. Keep 2 copies — one in your wallet, one photographed. If stopped or questioned, this receipt is your proof of pending legal status. Do NOT lose it.</td>
+                <td>On your person at all times</td>
+                <td><span class="by-tag terra">Month 15 onward</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Processing timeline</td>
+                <td>Typical: 30–60 days from filing. Complex cases: up to 90 days. MUP will contact you by post or direct call. Follow up at MUP in person at Day 45 if no contact. Bring filing receipt + passport to any follow-up visit.</td>
+                <td>Your local MUP office</td>
+                <td><span class="by-tag terra">Day 45 follow-up</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Collect new biometric residence card</td>
+                <td>MUP notifies you when approved. Go to same office. Bring: passport + old digital nomad card + filing receipt. Pay: ~€30 biometric card fee. Hand in old card. Walk out with new residence card: purpose = self-employment (obrtnik). New card valid for 1 year.</td>
+                <td>MUP office · ~€30</td>
+                <td><span class="by-tag terra">On notification</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Update your records</td>
+                <td>New card in hand — update: bank accounts (show new card), employer contracts (update document reference), landlord (give copy), Porezna and HZZO (inform of new card number). Small admin task but worth 1 afternoon to close the loop.</td>
+                <td>Each institution separately</td>
+                <td><span class="by-tag terra">Week after collection</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="outcome-box terra">
+            <div class="outcome-label">Status Change</div>
+            <div class="outcome-text">Digital nomad → self-employment temporary stay. This permit is renewable annually with no gap required and <strong>counts toward permanent residency</strong>. The 5-year clock toward permanent residency + eventual citizenship starts now.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-header" onclick="toggleStep(this)">
+          <span class="step-num">05.2</span>
+          <div class="step-title-row">
+            <h3>Annual Renewal Rhythm</h3>
+            <div class="step-subtitle">Same process every year — this becomes routine</div>
+          </div>
+          <div class="step-meta">
+            <span class="step-deadline terra">Every 11 months from approval date</span>
+            <svg class="step-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <div class="step-content">
+          <table class="action-table">
+            <thead><tr><th>What</th><th>How</th><th>Where</th><th>By</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> File renewal 30 days before expiry</td>
+                <td>Same MUP office, same document pack as original filing plus: last 12 months invoices, bank statements, updated lease. Book appointment online. Do not wait until the last week — MUP appointments are rarely available same-day. Set a calendar reminder at Month 11 of each permit year.</td>
+                <td>mup.gov.hr</td>
+                <td><span class="by-tag terra">30 days before card expiry</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Keep your income records clean for renewal</td>
+                <td>At each renewal, MUP wants to see: active obrt, ongoing invoices, Croatian health insurance paid, Croatian address. The monthly income tracker from Step 01.4 makes this a 10-minute document pack. Pull the data, export PDFs, done.</td>
+                <td>Google Sheets tracker from Step 01.4</td>
+                <td><span class="by-tag terra">Monthly prep</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> 5-year residency milestone</td>
+                <td>After 5 continuous years of legal temporary residence in Croatia (with no single absence over 10 months and no 6-month+ gaps), you become eligible for <strong>permanent residency</strong>, which then opens the path to Croatian citizenship. The self-employment stay counts — the digital nomad permit does not. The clock started when you filed Step 04.3.</td>
+                <td>Croatian Law on Foreigners</td>
+                <td><span class="by-tag terra">Year 5 from filing</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="outcome-box terra">
+            <div class="outcome-label">Long-term Legal Path</div>
+            <div class="outcome-text">Month 15 filing → Year 1 self-employment stay → Annual renewals (Years 2, 3, 4, 5) → Year 5: eligible for permanent residency → Year 7–8: eligible for Croatian citizenship (if desired). Every annual renewal is one more year on the clock.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- end phase 5 -->
+
+  <!-- ════════ PHASE 6 ════════ -->
+  <div class="phase-block">
+    <div class="phase-header slate">
+      <div class="phase-badge slate">Phase 06</div>
+      <div class="phase-header-text">
+        <h2>Obrt Stability &amp; Mortgage</h2>
+        <div class="phase-timing">Year 2 – 4 &nbsp;·&nbsp; Build history, buy your home</div>
+      </div>
+      <div class="phase-goal-text">"24 months of clean invoicing opens the mortgage window."</div>
+    </div>
+    <div class="phase-body">
+
+      <div class="step open">
+        <div class="step-header" onclick="toggleStep(this)">
+          <span class="step-num">06.1</span>
+          <div class="step-title-row">
+            <h3>Build Financial Track Record</h3>
+            <div class="step-subtitle">Banks need history — this is how you build it</div>
+          </div>
+          <div class="step-meta">
+            <span class="step-deadline slate">Year 2–3</span>
+            <svg class="step-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <div class="step-content">
+          <table class="action-table">
+            <thead><tr><th>What</th><th>How</th><th>Where / Tool</th><th>By</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Pay contributions on time every month</td>
+                <td>Set up automatic payment for HZZO + HZMO + tax. Even one missed month creates complications for future applications.</td>
+                <td>Your Croatian bank — standing order</td>
+                <td><span class="by-tag slate">Every month</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Issue invoices consistently</td>
+                <td>Invoice every month even if income fluctuates. Consistent invoicing demonstrates business continuity to banks.</td>
+                <td>Wave · Fakturo</td>
+                <td><span class="by-tag slate">Monthly</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Keep all financial documents</td>
+                <td>Archive: every invoice, every bank statement, every contribution receipt. Store in Google Drive folder per year. Mortgage broker will ask for all of it.</td>
+                <td>Google Drive · organized by year/month</td>
+                <td><span class="by-tag slate">Ongoing</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Approach banks at Month 12 of obrt</td>
+                <td>Start conversations with banks (Erste, PBZ, OTP) at 12-month mark. Get pre-qualification letters. Ideal approval: Month 24 of obrt.</td>
+                <td>erste.hr · pbz.hr · otpbanka.hr</td>
+                <td><span class="by-tag slate">Year 3</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-header" onclick="toggleStep(this)">
+          <span class="step-num">06.2</span>
+          <div class="step-title-row">
+            <h3>Mortgage Strategy</h3>
+            <div class="step-subtitle">The numbers that make it work</div>
+          </div>
+          <div class="step-meta">
+            <span class="step-deadline slate">Year 3–4</span>
+            <svg class="step-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <div class="step-content">
+          <table class="action-table">
+            <thead><tr><th>What</th><th>How</th><th>Where</th><th>By</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Define property target</td>
+                <td>Budget: 250,000–300,000 EUR. Zagreb or surrounding area. 2-bedroom minimum. Research neighbourhoods: Gornji Grad, Maksimir, Jarun, Dubrava.</td>
+                <td>njuskalo.hr · oglasnik.hr · century21.hr</td>
+                <td><span class="by-tag slate">Month 27</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Prepare down payment</td>
+                <td>Banks require minimum 20% down payment. On 300k EUR → need 60k EUR. Digital nomad savings (40–46k) + continued saving covers this.</td>
+                <td>Dedicated savings account</td>
+                <td><span class="by-tag slate">Month 27</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Engage mortgage broker</td>
+                <td>Use a Croatian mortgage broker who works with foreign nationals / obrt owners. They navigate the paperwork and know which banks approve self-employed.</td>
+                <td>Ask for referrals from expat Facebook groups: "Expats in Zagreb"</td>
+                <td><span class="by-tag slate">Month 27–30</span></td>
+              </tr>
+              <tr>
+                <td class="col-what"><span class="who both">Both</span> Confirm monthly repayment feasibility</td>
+                <td>Monthly mortgage comfortable if household net income ≥ 4,800 EUR after obrt costs. 300k / 30yr / 4% = ~1,430 EUR/month repayment.</td>
+                <td>bankrate.com mortgage calculator</td>
+                <td><span class="by-tag slate">Before applying</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="outcome-box slate">
+            <div class="outcome-label">Outcome — Year 4</div>
+            <div class="outcome-text">Mortgage approved. Chinu and Joao own their home in Croatia. The 4-year plan is complete.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- end phase 6 -->
+
+</div><!-- end phases -->
+
+<!-- ─── 4-YEAR OVERVIEW ─── -->
+<div class="year-overview">
+  <div class="year-grid">
+    <div class="year-col">
+      <div class="year-num">Year 0 – 1</div>
+      <div class="year-title">Digital Nomad Window</div>
+      <ul class="year-items">
+        <li>Remote jobs secured in London</li>
+        <li>Visa applied and approved</li>
+        <li>Move to Croatia</li>
+        <li>Register legally at MUP</li>
+        <li>Save 2,600 EUR/month</li>
+      </ul>
+    </div>
+    <div class="year-col">
+      <div class="year-num">Year 1 – 2</div>
+      <div class="year-title">Obrt Switch</div>
+      <ul class="year-items">
+        <li>Month 14: Register paušalni obrt</li>
+        <li>Month 15: File change of purpose</li>
+        <li>B2B invoicing begins</li>
+        <li>~40k+ EUR saved</li>
+        <li>Legal status secured</li>
+      </ul>
+    </div>
+    <div class="year-col">
+      <div class="year-num">Year 2 – 3</div>
+      <div class="year-title">Build History</div>
+      <ul class="year-items">
+        <li>12 months obrt income trail</li>
+        <li>All contributions paid on time</li>
+        <li>Savings continue growing</li>
+        <li>First bank conversations</li>
+        <li>Pre-qualification letters</li>
+      </ul>
+    </div>
+    <div class="year-col">
+      <div class="year-num">Year 3 – 4</div>
+      <div class="year-title">Mortgage &amp; Ownership</div>
+      <ul class="year-items">
+        <li>24 months obrt history complete</li>
+        <li>Down payment: 50–60k EUR</li>
+        <li>Mortgage approved</li>
+        <li>Property purchased</li>
+        <li>Home. Done. ✓</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ─── CRITICAL RULES ─── -->
+<div class="rules-section">
+  <div class="rules-inner">
+    <div class="rules-label">Critical Rules — Non-Negotiable</div>
+    <div class="rules-grid">
+      <div class="rules-col">
+        <h4>Never do this ✗</h4>
+        <div class="rule-row"><span class="rule-icon">✗</span><span>Open obrt before Month 13 — it resets your legal timeline</span></div>
+        <div class="rule-row"><span class="rule-icon">✗</span><span>Let the digital nomad visa expire before filing the new stay application</span></div>
+        <div class="rule-row"><span class="rule-icon">✗</span><span>Move to Croatia without both income contracts signed</span></div>
+        <div class="rule-row"><span class="rule-icon">✗</span><span>Both go freelance/unstable at the same time</span></div>
+        <div class="rule-row"><span class="rule-icon">✗</span><span>Resign UK housing before visa approval is confirmed in writing</span></div>
+      </div>
+      <div class="rules-col">
+        <h4>Always do this ✓</h4>
+        <div class="rule-row"><span class="rule-icon" style="color:#6B9468">✓</span><span>Switch to obrt at Month 14 — not 15, not 17. Month 14.</span></div>
+        <div class="rule-row"><span class="rule-icon" style="color:#6B9468">✓</span><span>Maintain a 3-month living cost buffer in savings at all times</span></div>
+        <div class="rule-row"><span class="rule-icon" style="color:#6B9468">✓</span><span>Keep every invoice, bank statement, and contribution receipt forever</span></div>
+        <div class="rule-row"><span class="rule-icon" style="color:#6B9468">✓</span><span>File change of purpose before Month 18 — no excuses</span></div>
+        <div class="rule-row"><span class="rule-icon" style="color:#6B9468">✓</span><span>Keep income structured and consistent — the mortgage depends on it</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  Prepared with care for <em>Chinu & Joao</em> &nbsp;·&nbsp; Your new chapter starts now.
+</footer>
+
+<script>
+  function toggleStep(header) {
+    const step = header.closest('.step');
+    step.classList.toggle('open');
+  }
+
+  // Intersection observer
+  const targets = document.querySelectorAll('.phase-block, .rules-section, .year-overview');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  targets.forEach(t => io.observe(t));
+</script>
+</body>
+</html>
